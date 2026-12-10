@@ -1,144 +1,111 @@
 ---
-title: 如何安裝 Claude Code（Windows / macOS / Linux）
+title: Claude Code CLI 安裝與常用指令（Windows、macOS、Linux）
 date: 2026-10-22
+updated: 2026-12-10
 category: 技術
-tags: [claude-code, nodejs, npm, AI, windows, macos, linux]
-summary: 朋友問我怎麼裝 Claude Code，補寫一篇：依作業系統安裝 Node.js、用 npm 安裝，最後用「幫我產生個人網頁」試試看。
+tags: [claude-code, cli, AI, windows, macos, linux]
+summary: 在 Windows、macOS 或 Linux 原生安裝 Claude Code，從登入、常用指令到第一次修改部落格。
 ---
-![如何安裝 Claude Code（Windows / macOS / Linux）](banner.svg)
+![Claude Code CLI 安裝與常用指令（Windows、macOS、Linux）](banner.svg)
 
+朋友問我怎麼安裝 Claude Code，我才發現當初沒把步驟記下來。原本這篇是用 npm 安裝，這次改用 Anthropic 推薦的原生安裝方式，並比照 [Codex CLI 那篇](#/2026-12-10)，用這個部落格示範如何讀專案、改檔和檢查變更。
 
-朋友問我怎麼安裝 Claude Code，我才發現當初裝的時候沒有把步驟記下來，所以補寫這篇。流程只有三步，**只有第 1 步（安裝 Node.js）會因作業系統而不同**。
+## 1. 安裝 Claude Code CLI
 
-## 1. 安裝 Node.js
+選擇你的作業系統，執行對應的官方原生安裝指令。原生版不需要 Node.js 或 npm，預設會在背景自動更新。 [Anthropic 官方安裝說明](https://code.claude.com/docs/en/overview)
 
-安裝 LTS 最新版即可。選你的作業系統：
-
-### Windows
-
-1. 到 https://nodejs.org 下載 LTS 版本並安裝（一直按 Next 即可）
-2. 開啟 PowerShell 確認安裝成功：
+### Windows（PowerShell）
 
 ```powershell
-node -v
-npm -v
+irm https://claude.ai/install.ps1 | iex
 ```
 
-### macOS
+這行會下載並執行 Anthropic 的官方安裝腳本。Windows 原生環境建議安裝 [Git for Windows](https://git-scm.com/download/win)，讓 Claude Code 可以使用 Bash 工具。也可以用 `winget install Anthropic.ClaudeCode` 安裝，之後預設要用 `winget upgrade Anthropic.ClaudeCode` 更新。 [Windows 安裝說明](https://code.claude.com/docs/en/overview)
 
-方法 A：到 https://nodejs.org 下載 LTS 的 `.pkg` 安裝檔，依畫面安裝。
-
-方法 B：已經有 Homebrew 的話，一行搞定：
+### macOS、Linux 或 WSL
 
 ```bash
-brew install node
+curl -fsSL https://claude.ai/install.sh | bash
 ```
 
-開啟「終端機」確認：
+### 確認安裝與從 npm 切換
 
-```bash
-node -v
-npm -v
-```
-
-### Linux
-
-Ubuntu / Debian 內建套件庫的 Node.js 版本常常偏舊，我建議用 **nvm**（Node 版本管理工具）安裝，這樣可以直接取得 LTS 最新版，而且之後 `npm install -g` 不需要 `sudo`：
-
-```bash
-# 安裝 nvm（版本號請以 https://github.com/nvm-sh/nvm 上的最新說明為準）
-curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh | bash
-
-# 關掉終端機重新開啟（或執行 source ~/.bashrc），再安裝 LTS 最新版
-nvm install --lts
-
-node -v
-npm -v
-```
-
-> 如果直接用系統套件安裝（例如 `sudo apt install nodejs npm`），之後執行 `npm install -g` 可能遇到 `EACCES` 權限錯誤。不要用 `sudo` 硬裝，改用上面的 nvm 比較乾淨。
-
-兩個指令都能顯示版本號，就表示 Node.js 安裝完成。
-
-## 2. 使用 npm 安裝 Claude Code
-
-三個作業系統指令相同：
-
-```bash
-npm install -g @anthropic-ai/claude-code
-```
-
-安裝完成後確認：
+安裝完成後，開一個新的終端機視窗，執行以下指令。
 
 ```bash
 claude --version
 ```
 
-> 官方近來也提供不需要 Node.js 的安裝方式，細節請以官方文件為準：https://docs.claude.com/en/docs/claude-code/overview
->
-> Windows 的部分環境需要另外安裝 Git for Windows，或改在 WSL 裡使用。如果安裝後執行有問題，可以先檢查這一點。
+如果找不到 `claude`，先確認使用者家目錄下的 `.local/bin` 有加入 `PATH`。Windows 的預設路徑是 `%USERPROFILE%\.local\bin`。原生版想手動更新時，可以執行 `claude update`。 [安裝疑難排解](https://code.claude.com/docs/en/troubleshoot-install#verify-your-path) · [手動更新方式](https://code.claude.com/docs/en/setup#update-manually)
 
-## 3. 試驗
+npm 全域安裝仍可使用。如果是從 npm 版切換，先確認原生版已安裝且可執行，再用 `npm uninstall -g @anthropic-ai/claude-code` 移除 npm 版。在 Windows PowerShell 也可以用 `npm.cmd` 執行。移除後再跑一次 `claude --version`，需要確認實際執行的路徑時，PowerShell 用 `Get-Command claude -All`，macOS 或 Linux 用 `command -v claude`。 [檢查重複安裝](https://code.claude.com/docs/en/troubleshoot-install#check-for-conflicting-installations)
 
-### (1) 新增目錄，並在目錄中執行 claude
+## 2. 登入並開啟第一個專案
 
-```bash
-mkdir my-first-claude
-cd my-first-claude
-claude
-```
-
-第一次執行會要求登入，依畫面指示用你的 Claude 帳號完成授權即可。登入後就會進入互動畫面。
-
-#### Linux 沒有瀏覽器時怎麼認證？
-
-Windows 和 macOS 通常會自動跳出瀏覽器完成授權，但 Linux（特別是 SSH 連線的伺服器）沒有瀏覽器，可以這樣做：
-
-**方法一：用另一台有瀏覽器的裝置完成授權（最常用）**
-
-1. 在 Linux 執行 `claude`，選擇用 Claude 帳號登入
-2. 終端機會顯示**一串登入網址**
-3. 把網址複製到**自己電腦或手機的瀏覽器**開啟，登入並同意授權
-4. 網頁會給一組**授權碼**，貼回 Linux 的終端機，按 Enter 即可
-
-授權碼是一次性的，貼上時要完整，也不要截圖或分享給別人。
-
-**方法二：改用 API Key**
-
-如果用的是 Anthropic Console 的 API 計費，而不是訂閱帳號，可以不走瀏覽器登入，直接設定環境變數：
+第一次執行 `claude` 時，依提示在瀏覽器登入支援 Claude Code 的 Claude 帳號或 Anthropic Console 帳號。也可以在終端機先登入，再確認狀態。
 
 ```bash
-export ANTHROPIC_API_KEY="你的 API Key"
-claude
+claude auth login
+claude auth status
 ```
 
-要永久生效，把這行加進 `~/.bashrc`。API Key 等同密碼，不要貼到公開的地方，也不要放進會 push 到 GitHub 的檔案。
+如果是在沒有瀏覽器的 Linux 主機上，可以把終端機顯示的登入網址複製到另一台裝置的瀏覽器。若登入後網頁顯示一次性代碼，依畫面提示貼回終端機。使用 Anthropic Console 計費時，也可以用 `claude auth login --console`，或依官方說明設定 `ANTHROPIC_API_KEY`。 [官方登入說明](https://code.claude.com/docs/en/authentication#log-in-to-claude-code)
 
-**方法三：長效 token**
+接著進到要查看的專案根目錄。以下以部落格為例，請把路徑換成實際存放的位置。`plan` 模式適合先探索專案、討論修改。
 
-好像有 `claude setup-token` 指令，可以產生長效的授權 token，適合伺服器或自動化使用。這部分我沒有實際用過，請以 `claude --help` 或官方文件為準。
+```bash
+cd "path/to/vikhung.github.io"
+git status --short
+claude --permission-mode plan
+```
 
-> 以上認證流程是依印象整理，我尚未在無瀏覽器的 Linux 上完整實測，實際畫面與步驟請以官方文件為準。
-
-> 建議每次都先建立一個空的資料夾再啟動，因為 Claude Code 會在目前資料夾內讀寫檔案，不要在重要的資料夾裡亂試。
-
-### (2) 請它幫我產生一個個人網頁
-
-在互動畫面直接用中文輸入：
+進入互動畫面後，可以先貼這段提示詞。
 
 ```text
-請幫我產生一個個人網頁
+請說明這個部落格的目錄結構、文章怎麼載入，以及新增文章後如何更新索引。請指出對應的檔案路徑，這次只讀取檔案。
 ```
 
-Claude Code 會規劃並建立檔案（例如 `index.html`），過程中會詢問是否允許建立或修改檔案，確認後就會在資料夾裡看到成果。直接用瀏覽器開啟 `index.html` 就能看到結果。
+## 3. 常用終端機指令
 
-之後可以繼續用對話調整，例如「改成深色風格」「加上我的自我介紹」，不用自己寫程式。
+這些指令在 PowerShell 或一般終端機執行。用 `claude --help` 可以查目前版本提供的選項。 [官方 CLI 指令參考](https://code.claude.com/docs/en/cli-reference)
 
-## 小結
+| 指令 | 用途 | 範例 |
+| --- | --- | --- |
+| `claude` | 開啟互動畫面，可以附上第一個任務 | `claude "用繁體中文說明此專案的入口檔"` |
+| `claude --continue` | 接續目前目錄最近的對話 | `claude --continue` |
+| `claude --resume` | 選擇要接續的對話，也可帶入對話名稱或 ID | `claude --resume` |
+| `claude -p` | 執行單次任務，輸出回覆後離開 | `claude -p "列出此專案的本機預覽方式"` |
+| `claude doctor` | 檢查安裝和設定 | `claude doctor` |
 
-| 步驟 | Windows | macOS | Linux |
-| --- | --- | --- | --- |
-| 安裝 Node.js | 官網安裝檔 | 官網 `.pkg` 或 `brew install node` | `nvm install --lts` |
-| 確認 | `node -v` | `node -v` | `node -v` |
-| 安裝 Claude Code | `npm install -g @anthropic-ai/claude-code` | 同左 | 同左 |
-| 啟動 | 進入資料夾後執行 `claude` | 同左 | 同左 |
+例如，要從腳本整理目前專案的用途與啟動方式，可以用 `-p` 執行，並用 `--tools` 將內建工具限制在讀取與搜尋。
+
+```bash
+claude -p "用繁體中文整理專案用途、啟動方式和主要目錄。" --tools "Read,Glob,Grep"
+```
+
+## 4. 互動畫面中的斜線指令
+
+開啟 `claude` 後，在輸入欄打 `/` 可以查看可用指令。 [官方斜線指令參考](https://code.claude.com/docs/en/commands)
+
+| 指令 | 用途與使用時機 |
+| --- | --- |
+| `/status` | 查看版本、模型、帳號和連線狀態。 |
+| `/permissions` | 查看與調整工具的允許、詢問及拒絕規則。工作階段的權限模式可用 `Shift+Tab` 切換。 |
+| `/model` | 切換目前對話使用的模型。 |
+| `/plan` | 先探索專案，再提出實作計畫。可輸入 `/plan 規劃如何讓文章搜尋支援多個關鍵字`。 |
+| `/diff` | 查看工作目錄的 Git 變更，方便逐檔確認。 |
+| `/review` | 審查目前的 Git 差異，找出可能的問題。 |
+| `/init` | 產生 `CLAUDE.md` 草稿，可補上專案慣例，例如本機預覽指令和何時要重建文章索引。 |
+
+## 5. 練習一次小修改
+
+在部落格的 Git 目錄執行 `claude --permission-mode default`，使用需要手動確認的權限模式，再貼以下提示詞。
+
+```text
+請在 README.md 的發文流程補上 PowerShell 的本機預覽範例，使用 npm.cmd start。
+這次只修改 README.md，完成後簡述修改位置，並用 git diff --check 檢查格式。
+```
+
+看過 Claude Code 提出的改動後，再依提示允許修改。完成後用 `/diff` 確認這次改了哪些檔案，也可以用 `/review` 檢查目前的差異。下次要接續同一個工作，回到同一個目錄執行 `claude --continue`。
+
+如果手邊還沒有專案，也可以像原本的例子一樣，新建一個空資料夾，在裡面啟動 `claude`，請它「用 HTML 和 CSS 做一個簡單的個人網頁」。確認它建立了 `index.html` 後，用瀏覽器開啟就能看成果。

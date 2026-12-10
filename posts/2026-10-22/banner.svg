@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400" role="img" aria-label="如何安裝 Claude Code（Windows / macOS / Linux）">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400" role="img" aria-label="Claude Code CLI 安裝與常用指令（Windows、macOS、Linux）">
 <defs>
   <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9a3412"/><stop offset="1" stop-color="#ea580c"/></linearGradient>
   <pattern id="p" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#fff" fill-opacity=".14"/></pattern>
@@ -12,7 +12,7 @@
     <path d="M245 255c4 20 10 26 30 30-20 4-26 10-30 30-4-20-10-26-30-30 20-4 26-10 30-30z" fill="#fff"/></g>
 <g font-family="'Noto Sans TC','Microsoft JhengHei','PingFang TC',system-ui,sans-serif">
   <text x="64" y="76" font-size="20" font-weight="700" fill="#fff" fill-opacity=".85" font-family="Consolas,'Courier New',monospace">~/vik · 2026-10-22 · 技術</text>
-  <text x="64" y="135.2" font-size="54" font-weight="900" fill="#fff">如何安裝 Claude Code（</text><text x="64" y="202.7" font-size="54" font-weight="900" fill="#fff">Windows / macOS / Lin</text><text x="64" y="270.2" font-size="54" font-weight="900" fill="#fff">ux）</text>
-  <text x="64" y="360" font-size="20" fill="#fff" fill-opacity=".8" font-family="Consolas,'Courier New',monospace">#claude-code  #nodejs  #npm  #AI</text>
+  <text x="64" y="147.2" font-size="44" font-weight="900" fill="#fff">Claude Code CLI</text><text x="64" y="202.2" font-size="44" font-weight="900" fill="#fff">安裝與常用指令</text><text x="64" y="257.2" font-size="44" font-weight="900" fill="#fff">（Windows、macOS、Linux）</text>
+  <text x="64" y="360" font-size="20" fill="#fff" fill-opacity=".8" font-family="Consolas,'Courier New',monospace">#claude-code  #cli  #AI  #windows</text>
 </g>
 </svg>

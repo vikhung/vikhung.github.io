@@ -12,6 +12,9 @@
   const GOATCOUNTER = "vikhunggithub";
   const isLocal = ["localhost", "127.0.0.1", ""].includes(location.hostname);
   const CATS = ["技術", "旅遊", "新知"];
+  const POST_ID = /^\d{4}-\d{2}-\d{2}$/;
+  const YEAR_ROUTE = /^y\/(all|\d{4})(?:\/([0-9,]+))?$/;
+  const MONTH = /^(?:0?[1-9]|1[0-2])$/;
   let posts = [];
   let query = "";
 
@@ -78,20 +81,48 @@
   const catChip = (c) => `<span class="cat ${esc(c)}">${esc(c)}</span>`;
   const tagLinks = (tags) => (tags || []).map((t) => `<a class="tag" href="#/t/${enc(t)}">${esc(t)}</a>`).join("");
 
+  function renderMonthChips(container, year, selected) {
+    const inYear = posts.filter((p) => year === "all" || p.date.startsWith(year));
+    const base = `#/y/${year}`;
+    for (let month = 1; month <= 12; month++) {
+      const key = String(month).padStart(2, "0");
+      const count = inYear.filter((p) => p.date.slice(5, 7) === key).length;
+      const next = new Set(selected);
+      const active = next.delete(key);
+      if (!active) next.add(key);
+
+      const chip = document.createElement("a");
+      chip.className = "chip";
+      chip.classList.toggle("on", active);
+      chip.classList.toggle("off", !count && !active);
+      const suffix = next.size ? "/" + [...next].sort().map(Number).join(",") : "";
+      chip.href = base + suffix;
+      chip.title = `${count} 篇`;
+      chip.textContent = `${month}月`;
+      container.appendChild(chip);
+    }
+    if (selected.size) {
+      const clear = document.createElement("a");
+      clear.className = "chip clear";
+      clear.href = base;
+      clear.textContent = "清除月份";
+      container.appendChild(clear);
+    }
+  }
+
   /* ---------- views ---------- */
   function listView(filter) {
     document.title = "Vik 的數位筆記本";
     const years = [...new Set(posts.map((p) => p.date.slice(0, 4)))].sort().reverse();
     const thisYear = String(new Date().getFullYear());
     // 首頁預設只列今年；今年還沒文章就退而列最新有文章的一年
-    const year = filter?.year || (!filter?.cat && !filter?.tag ? (years.includes(thisYear) ? thisYear : years[0]) : "all");
+    const year = filter?.year || (!filter?.cat && !filter?.tag ? (years.includes(thisYear) ? thisYear : years[0] || "all") : "all");
 
     const chips = ["全部", ...CATS].map((c) => {
       const on = (c === "全部" && !filter?.cat) || filter?.cat === c;
       return `<a class="chip ${on ? "on" : ""}" href="#/${c === "全部" ? "" : "c/" + enc(c)}">${c}</a>`;
     }).join("");
-    const sel = new Set((filter?.month || "").split(",").filter(Boolean).map((m) => m.padStart(2, "0")));
-    const monthPath = (set) => (set.size ? "/" + [...set].sort().map(Number).join(",") : "");
+    const sel = new Set((filter?.months || []).map((m) => m.padStart(2, "0")));
     const yearChips = `<a class="chip ${year === "all" && !filter?.cat && !filter?.tag ? "on" : ""}" href="#/y/all" title="${posts.length} 篇">全部年份</a>` +
       years.map((y) => {
         const n = posts.filter((p) => p.date.startsWith(y)).length;
@@ -99,21 +130,7 @@
       }).join("");
 
     // 第二排：1～12 月，可多選；所選年份中沒有文章的月份會變淡
-    let monthChips = "";
-    if (!filter?.cat && !filter?.tag) {
-      const inYear = posts.filter((p) => year === "all" || p.date.startsWith(year));
-      const base = `#/y/${year}`;
-      monthChips = `<div class="toolbar months"><div class="chips">` +
-        Array.from({ length: 12 }, (_, i) => {
-          const m = String(i + 1).padStart(2, "0");
-          const n = inYear.filter((p) => p.date.slice(5, 7) === m).length;
-          const next = new Set(sel); next.has(m) ? next.delete(m) : next.add(m);
-          const on = sel.has(m);
-          return `<a class="chip ${on ? "on" : ""} ${n || on ? "" : "off"}" href="${base}${monthPath(next)}" title="${n} 篇">${i + 1}月</a>`;
-        }).join("") +
-        (sel.size ? `<a class="chip clear" href="${base}">清除月份</a>` : "") +
-        `</div></div>`;
-    }
+    const showMonths = !filter?.cat && !filter?.tag;
 
     const hint = filter?.tag ? `<p class="prompt">標籤 <b>#${esc(filter.tag)}</b> · <a href="#/">清除</a></p>` : "";
     app.innerHTML = `
@@ -129,11 +146,12 @@
         </div>
         ${!filter?.cat && !filter?.tag ? recentBlock() : ""}
         <div class="toolbar years"><div class="chips">${yearChips}</div></div>
-        ${monthChips}
+        ${showMonths ? '<div class="toolbar months"><div class="chips"></div></div>' : ""}
         ${hint}
         <p class="count" id="count"></p>
         <div id="list"></div>
       </div>`;
+    if (showMonths) renderMonthChips($(".months .chips", app), year, sel);
 
     // 只重繪列表，不重建輸入框，才不會打斷中文輸入法（IME）
     const renderList = () => {
@@ -178,6 +196,10 @@
     const meta = posts.find((p) => p.id === id);
     if (!meta) { app.innerHTML = `<div class="wrap empty">404 — 找不到 ${esc(id)}<br><a href="#/">回首頁</a></div>`; return; }
     document.title = `${meta.title} · Vik 的數位筆記本`;
+    if (!window.marked || !window.DOMPurify?.isSupported) {
+      app.innerHTML = '<div class="wrap empty">暫時無法載入文章，請重新整理。<br><a href="#/">回首頁</a></div>';
+      return;
+    }
     app.innerHTML = `<div class="wrap article"><div class="empty">載入中…</div></div>`;
 
     let md;
@@ -304,12 +326,22 @@
 
   /* ---------- router ---------- */
   function route() {
-    const h = decodeURIComponent(location.hash.replace(/^#\/?/, ""));
+    let h;
+    try {
+      h = decodeURIComponent(location.hash.replace(/^#\/?/, ""));
+    } catch {
+      h = null;
+    }
+    const yearRoute = h?.match(YEAR_ROUTE);
+    const months = yearRoute?.[2]?.split(",") || [];
+    if (h === null || (h.startsWith("y/") && (!yearRoute || months.some((m) => !MONTH.test(m))))) {
+      history.replaceState(history.state, "", "#/");
+      h = "";
+    }
     window.scrollTo(0, 0);
-    const isPost = /^\d{4}-\d{2}-\d{2}/.test(h);
     countView("/" + h, h || "home");
-    if (isPost) { showViews(h); return postView(h); }
-    if (h.startsWith("y/")) { const [, y, m] = h.split("/"); return listView({ year: y, month: m }); }
+    if (POST_ID.test(h)) { showViews(h); return postView(h); }
+    if (h.startsWith("y/")) return listView({ year: yearRoute[1], months });
     if (h.startsWith("c/")) return listView({ cat: h.slice(2) });
     if (h.startsWith("t/")) return listView({ tag: h.slice(2) });
     listView();

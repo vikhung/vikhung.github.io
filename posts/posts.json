@@ -1,5 +1,22 @@
 [
   {
+    "id": "2026-12-10",
+    "title": "OpenAI Codex CLI 安裝與常用指令（Windows、macOS、Linux）",
+    "date": "2026-12-10",
+    "category": "技術",
+    "tags": [
+      "openai",
+      "codex",
+      "cli",
+      "AI",
+      "windows",
+      "macos",
+      "linux"
+    ],
+    "summary": "從安裝、登入到第一次跑任務，用部落格當範例練習讀專案、改檔、審查與自動化。",
+    "cover": ""
+  },
+  {
     "id": "2026-11-01",
     "title": "新北微笑山線：第六段【天上山系】烘爐地土地公段",
     "date": "2026-11-01",
@@ -18,20 +35,20 @@
   },
   {
     "id": "2026-10-22",
-    "title": "如何安裝 Claude Code（Windows / macOS / Linux）",
+    "title": "Claude Code CLI 安裝與常用指令（Windows、macOS、Linux）",
     "date": "2026-10-22",
     "category": "技術",
     "tags": [
       "claude-code",
-      "nodejs",
-      "npm",
+      "cli",
       "AI",
       "windows",
       "macos",
       "linux"
     ],
-    "summary": "朋友問我怎麼裝 Claude Code，補寫一篇：依作業系統安裝 Node.js、用 npm 安裝，最後用「幫我產生個人網頁」試試看。",
-    "cover": ""
+    "summary": "在 Windows、macOS 或 Linux 原生安裝 Claude Code，從登入、常用指令到第一次修改部落格。",
+    "cover": "",
+    "updated": "2026-12-10"
   },
   {
     "id": "2026-10-21",
