@@ -1,5 +1,23 @@
 [
   {
+    "id": "2026-12-23",
+    "title": "Gemini CLI 與 Antigravity CLI 安裝與常用指令（Windows、macOS、Linux）",
+    "date": "2026-12-23",
+    "category": "技術",
+    "tags": [
+      "gemini",
+      "antigravity",
+      "agy",
+      "cli",
+      "AI",
+      "windows",
+      "macos",
+      "linux"
+    ],
+    "summary": "分別說明 Google 的 Gemini CLI 與 Antigravity CLI（agy）的差異、安裝、登入與常用指令，並用部落格當範例練習讀專案與改檔。",
+    "cover": ""
+  },
+  {
     "id": "2026-12-10",
     "title": "OpenAI Codex CLI 安裝與常用指令（Windows、macOS、Linux）",
     "date": "2026-12-10",
