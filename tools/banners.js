@@ -37,6 +37,7 @@ const MOTIFS = {
   "2026-10-22": ["spark",    ["#9a3412", "#ea580c"]],
   "2026-12-23": ["spark",    ["#1d4ed8", "#0891b2"]],
   "2026-12-31": ["grid",     ["#065f46", "#0e7490"]],
+  "2027-01-01": ["lock",     ["#0f766e", "#1e3a8a"]],
 };
 const DEFAULT_BY_CAT = { 技術: ["terminal", ["#1e293b", "#334155"]], 旅遊: ["mountain", ["#0f766e", "#65a30d"]], 新知: ["book", ["#92400e", "#d97706"]] };
 
@@ -76,7 +77,7 @@ const M = {
     <path d="M232 242l80 80" stroke="#fff" stroke-width="18" stroke-linecap="round"/>
     <g fill="#fff"><rect x="120" y="150" width="100" height="12" rx="6"/><rect x="120" y="180" width="70" height="12" rx="6"/><rect x="120" y="210" width="85" height="12" rx="6"/></g>`,
   lock: () => `<rect x="105" y="190" width="190" height="130" rx="20" fill="#fff"/>
-    <path d="M140 190v-30a60 60 0 01120 0v30" ${S} stroke-width="14"/>
+    <path d="M140 190v-30a60 60 0 01120 0v30" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
     <g fill="#475569" font-family="monospace" font-weight="700" font-size="40" text-anchor="middle"><text x="140" y="270">4</text><text x="200" y="270">8</text><text x="260" y="270">1</text></g>`,
   hex: () => `<polygon points="200,80 300,140 300,260 200,320 100,260 100,140" fill="#fff" fill-opacity=".92"/>
     <text x="200" y="232" font-family="monospace" font-weight="900" font-size="90" text-anchor="middle" fill="#b91c1c">JS</text>`,

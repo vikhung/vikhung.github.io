@@ -1,5 +1,21 @@
 [
   {
+    "id": "2027-01-01",
+    "title": "登入之後，網站怎麼記得你是誰？談 JWT、AUTH_SECRET 與資料庫查核",
+    "date": "2027-01-01",
+    "category": "技術",
+    "tags": [
+      "jwt",
+      "cookie",
+      "authjs",
+      "session",
+      "oauth",
+      "資安"
+    ],
+    "summary": "以家用學習網站「綠格計畫」為例，釐清 cookie、JWT、AUTH_SECRET 與資料庫登入紀錄的分工，說明防偽與掛失為何缺一不可。",
+    "cover": ""
+  },
+  {
     "id": "2026-12-31",
     "title": "不用自己架伺服器：用 GitHub + Vercel + Neon + Google OAuth 打造一個家用學習網站",
     "date": "2026-12-31",
