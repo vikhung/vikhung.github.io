@@ -1,5 +1,23 @@
 [
   {
+    "id": "2026-12-31",
+    "title": "不用自己架伺服器：用 GitHub + Vercel + Neon + Google OAuth 打造一個家用學習網站",
+    "date": "2026-12-31",
+    "category": "技術",
+    "tags": [
+      "github",
+      "vercel",
+      "neon",
+      "oauth",
+      "nextjs",
+      "postgresql",
+      "prisma",
+      "雲端架構"
+    ],
+    "summary": "以家用學習網站「綠格計畫」為例，整理 GitHub、Vercel、Neon 與 Google OAuth 的分工、免費額度與付費時機，以及實作踩到的坑。",
+    "cover": ""
+  },
+  {
     "id": "2026-12-23",
     "title": "Gemini CLI 與 Antigravity CLI 安裝與常用指令（Windows、macOS、Linux）",
     "date": "2026-12-23",
